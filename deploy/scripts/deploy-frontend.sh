@@ -25,9 +25,9 @@ npm run build
 
 cp "$ROOT_DIR/deploy/static/degraded.html" "$ROOT_DIR/frontend/dist/degraded.html"
 
-echo "==> 同步到 $ECS_USER@@$ECS_HOST:$ECS_SITE_DIR"
+echo "==> 同步到 ${ECS_USER}@${ECS_HOST}:$ECS_SITE_DIR"
 rsync -az --delete -e "ssh -p ${ECS_SSH_PORT:-22}" \
   "$ROOT_DIR/frontend/dist/" \
-  "$ECS_USER@@$ECS_HOST:$ECS_SITE_DIR/"
+  "${ECS_USER}@${ECS_HOST}:$ECS_SITE_DIR/"
 
 echo "前端发布完成"

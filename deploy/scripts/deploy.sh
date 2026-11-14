@@ -18,7 +18,7 @@ set -a
 set +a
 
 # 一键发布：前端 → 后端，任一失败立即停止
-echo "部署目标：$ECS_USER@@$ECS_HOST:$ECS_SITE_DIR （应用在 $APP_HOME）"
+echo "部署目标：${ECS_USER}@${ECS_HOST}:$ECS_SITE_DIR （应用在 $APP_HOME）"
 
 "$SCRIPT_DIR/deploy-frontend.sh"
 "$SCRIPT_DIR/deploy-backend.sh"

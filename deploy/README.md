@@ -107,6 +107,8 @@ cp deploy/deploy.env.example deploy/deploy.env
 - **当前仍是 HTTP**：公网段明文，后台入口必须依赖 WireGuard 或来源 IP 白名单，不能对公网开放
 - **备案**：ECS 在大陆境内时，仅用 IP 访问也可能属于备案范围，按 §16 核实
 - **本机没装 Nginx/Docker**：本机只跑应用与数据库；Nginx 配置是给 ECS 用的
+- **nginx.org 的包没有 sites-available**：站点配置直接放 `/etc/nginx/conf.d/site.conf`，并删掉自带的 `default.conf`
+- **本地一键装服务**：`sudo bash deploy/scripts/install-local.sh`，会自动适配 java 路径与运行用户
 - **SPA 兜底由后端判定**：Nginx 的 `@spa` 会把未命中静态文件的请求转到 `/api/v1/public/spa`，由后端决定 200 还是 404；因此后端必须能读到前端 `dist/index.html`（`CMS_SPA_INDEX` 指向它）
 - **`/api/v1/admin/*` 的白名单在入口判**：回源后后端看到的来源都是隧道地址 `10.77.77.1`，别指望后端按公网 IP 拒绝
 - 发布后从 ECS 上确认一次：`curl -fsS http://10.77.77.2:8080/api/v1/public/ping`

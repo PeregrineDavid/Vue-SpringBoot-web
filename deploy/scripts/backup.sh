@@ -34,7 +34,7 @@ echo "==> 导出数据库"
 # 口令走环境变量，不出现在进程列表的 -p 参数里
 MYSQL_PWD="$CMS_DB_PASSWORD" mysqldump \
   -h "$CMS_DB_HOST" -P "$CMS_DB_PORT" -u "$CMS_DB_USERNAME" \
-  --single-transaction --routines --triggers \
+  --single-transaction --routines --triggers --no-tablespaces \
   "$CMS_DB_NAME" | gzip > "$DB_FILE"
 
 UPLOAD_FILE=""
@@ -45,10 +45,10 @@ if [ -d "$UPLOAD_DIR" ]; then
 fi
 
 echo "==> 同步到 ECS $ECS_BACKUP_DIR"
-ssh -p "${ECS_SSH_PORT:-22}" "$ECS_USER@@$ECS_HOST" "mkdir -p $ECS_BACKUP_DIR"
+ssh -p "${ECS_SSH_PORT:-22}" "${ECS_USER}@${ECS_HOST}" "mkdir -p $ECS_BACKUP_DIR"
 rsync -az -e "ssh -p ${ECS_SSH_PORT:-22}" \
   "$DB_FILE" ${UPLOAD_FILE:+"$UPLOAD_FILE"} \
-  "$ECS_USER@@$ECS_HOST:$ECS_BACKUP_DIR/"
+  "${ECS_USER}@${ECS_HOST}:$ECS_BACKUP_DIR/"
 
 echo "==> 清理 ${KEEP_BACKUPS:-7} 天前的本地备份"
 find "$BACKUP_DIR" -name 'db-*.sql.gz' -mtime +"${KEEP_BACKUPS:-7}" -delete
