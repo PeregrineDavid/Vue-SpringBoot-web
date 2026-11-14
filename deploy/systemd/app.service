@@ -1,0 +1,19 @@
+[Unit]
+Description=enterprise-website-cms backend
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+Requires=wg-quick@wg0.service
+
+[Service]
+Type=simple
+User=app
+WorkingDirectory=/opt/app
+EnvironmentFile=/opt/app/app.env
+ExecStart=/usr/bin/java -jar /opt/app/app.jar --spring.profiles.active=prod
+# 本地机器重启、进程崩溃、隧道重建，全靠它自愈
+Restart=always
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,93 @@
+erDiagram
+    SYS_USER {
+        bigint id PK
+        varchar username UK
+        varchar password_hash
+        varchar status
+        datetime last_login_at
+        tinyint deleted
+    }
+    SYS_ROLE {
+        bigint id PK
+        varchar role_code UK
+        varchar role_name
+    }
+    SYS_PERMISSION {
+        bigint id PK
+        varchar permission_code UK
+        varchar module
+    }
+    SYS_USER_ROLE {
+        bigint user_id PK
+        bigint role_id PK
+    }
+    SYS_ROLE_PERMISSION {
+        bigint role_id PK
+        bigint permission_id PK
+    }
+    ARTICLE_CATEGORY {
+        bigint id PK
+        varchar name
+        varchar slug UK
+    }
+    ARTICLE {
+        bigint id PK
+        varchar title
+        varchar slug UK
+        varchar status
+        datetime published_at
+        bigint category_id
+        bigint created_by
+        tinyint deleted
+    }
+    PRODUCT_CATEGORY {
+        bigint id PK
+        varchar name
+        varchar slug UK
+    }
+    PRODUCT {
+        bigint id PK
+        varchar name
+        varchar slug UK
+        varchar status
+        bigint category_id
+        int sort_order
+    }
+    CONTACT_MESSAGE {
+        bigint id PK
+        varchar name
+        varchar email
+        datetime consent_at
+        varchar status
+        bigint handled_by
+    }
+    MEDIA_FILE {
+        bigint id PK
+        varchar storage_key UK
+        bigint uploaded_by
+    }
+    VISIT_EVENT {
+        bigint id PK
+        char visitor_key
+        varchar page_path
+        tinyint is_bot
+        datetime created_at
+    }
+    VISIT_DAILY {
+        bigint id PK
+        date stat_date
+        varchar page_path
+        bigint pv
+        bigint uv
+    }
+
+    SYS_USER ||--o{ SYS_USER_ROLE : "拥有"
+    SYS_ROLE ||--o{ SYS_USER_ROLE : "被分配"
+    SYS_ROLE ||--o{ SYS_ROLE_PERMISSION : "拥有"
+    SYS_PERMISSION ||--o{ SYS_ROLE_PERMISSION : "被授予"
+    ARTICLE_CATEGORY ||--o{ ARTICLE : "归类"
+    PRODUCT_CATEGORY ||--o{ PRODUCT : "归类"
+    SYS_USER ||--o{ ARTICLE : "创建"
+    SYS_USER ||--o{ CONTACT_MESSAGE : "处理"
+    SYS_USER ||--o{ MEDIA_FILE : "上传"
+    VISIT_EVENT ||..o{ VISIT_DAILY : "日聚合"
