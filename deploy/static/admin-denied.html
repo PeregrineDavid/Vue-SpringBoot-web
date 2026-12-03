@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理员入口 · 仅限授权网络</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f6f3; color: #14181f; }
+    .card { max-width: 460px; padding: 36px; background: #fff; border: 1px solid #e6e2da; border-radius: 18px; }
+    .tag { display: inline-block; font-size: 12px; letter-spacing: .12em; color: #c2410c; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { color: #5f6673; line-height: 1.8; margin: 0 0 10px; font-size: 14.5px; }
+    code { background: #f7f6f3; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    a { display: inline-block; margin-top: 18px; color: #c2410c; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">403 · FORBIDDEN</span>
+    <h1>管理员入口仅限授权网络</h1>
+    <p>后台不对公网开放。请通过 WireGuard 隧道或 SSH 端口转发访问。</p>
+    <p>示例：<code>ssh -L 8888:10.77.77.1:80 root@服务器地址</code>，然后打开 <code>http://localhost:8888/admin/login</code>。</p>
+    <a href="/">返回首页</a>
+  </main>
+</body>
+</html>

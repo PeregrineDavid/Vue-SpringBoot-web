@@ -320,6 +320,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; line-height: 1.2; }
 .site-footer { background: var(--ink); color: #8b95a7; font-size: 14px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 36px 24px; flex-wrap: wrap; align-items: center; }
 .site-footer a:hover { color: #fff; }
+.footer-links { display: flex; gap: 20px; align-items: center; }
+.footer-links .admin-entry { opacity: .7; font-size: 13px; }
+.footer-links .admin-entry:hover { opacity: 1; color: var(--accent-bright); }
 
 /* ============ 后台 ============ */
 .admin-layout { display: flex; min-height: 100vh; background: var(--paper); }

@@ -102,6 +102,19 @@ cp deploy/deploy.env.example deploy/deploy.env
 0 3 * * * /home/user/projects/SpringBoot-web/deploy/scripts/backup.sh >> /var/log/cms-backup.log 2>&1
 ```
 
+
+## 管理员账号
+
+首次初始化由后端 `cms.bootstrap.admin.enabled=true` 创建；之后改密码用：
+
+```bash
+bash deploy/scripts/set-admin.sh            # 交互输入密码
+bash deploy/scripts/set-admin.sh ops '新密码'  # 指定用户名与密码
+```
+
+要求：密码至少 10 位；脚本直接写 `sys_user` 并绑定 ADMIN 角色，可重复执行（幂等）。
+注意它需要 `python3` 的 `bcrypt` 和 `mysql` 客户端在 PATH 里。
+
 ## 注意事项
 
 - **当前仍是 HTTP**：公网段明文，后台入口必须依赖 WireGuard 或来源 IP 白名单，不能对公网开放
