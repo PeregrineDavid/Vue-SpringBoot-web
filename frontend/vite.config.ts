@@ -55,6 +55,25 @@ export default defineConfig({
       }
     }
   },
+  // 预览生产构建时也要把 /api 代理出去，否则首页取不到数据
+  preview: {
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8080', changeOrigin: false },
+      // 站点级 SEO 文件由后端动态生成（内容在库里）
+      // 注意要重写路径：后端控制器在 /api/v1/public/ 下
+      '/sitemap.xml': {
+        target: 'http://127.0.0.1:8080',
+        changeOrigin: false,
+        rewrite: () => '/api/v1/public/sitemap.xml'
+      },
+      '/robots.txt': {
+        target: 'http://127.0.0.1:8080',
+        changeOrigin: false,
+        rewrite: () => '/api/v1/public/robots.txt'
+      }
+    }
+  },
   build: {
     outDir: 'dist',
     sourcemap: false

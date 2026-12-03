@@ -56,7 +56,7 @@ cd frontend && npm run test:unit   # 10 个用例
 cd frontend && npm run test:e2e    # 8 条 E2E（需先启动前后端并设置 E2E_ADMIN_PASSWORD）
 ```
 
-质量门禁实测：Lighthouse **Performance 96 / Accessibility 100 / SEO 100**，核心接口 P95 120ms（20 并发）。完整数据见 `docs/质量门禁报告.md`。
+质量门禁实测：Lighthouse **Performance 93 / Accessibility 100 / SEO 100**，核心接口 P95 120ms（20 并发）。完整数据见 `docs/质量门禁报告.md`。
 
 ## 部署
 
