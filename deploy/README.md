@@ -115,6 +115,19 @@ bash deploy/scripts/set-admin.sh ops '新密码'  # 指定用户名与密码
 要求：密码至少 10 位；脚本直接写 `sys_user` 并绑定 ADMIN 角色，可重复执行（幂等）。
 注意它需要 `python3` 的 `bcrypt` 和 `mysql` 客户端在 PATH 里。
 
+## 演示环境的公网开放（当前状态）
+
+为了作业演示，`/admin`、`/api/v1/auth/*`、`/api/v1/admin/*` 已经**临时放开到公网**，
+只保留 Nginx 限流（登录 burst=5、管理接口 burst=20）+ 后端 BCrypt + 失败锁定，并给后台页面加了 `X-Robots-Tag: noindex`。
+风险：HTTP 明文，口令与 token 都会经过公网。
+
+收回方式：在 `site.conf` 对应 location 里加回
+
+    allow 10.77.77.0/24;
+    deny all;
+
+再 `nginx -t && systemctl reload nginx`，并把页脚入口撤掉。
+
 ## 注意事项
 
 - **当前仍是 HTTP**：公网段明文，后台入口必须依赖 WireGuard 或来源 IP 白名单，不能对公网开放
