@@ -25,7 +25,7 @@ SpringBoot-web/
 ├─ deploy/              部署产物（Nginx / systemd / 发布与备份脚本）
 ├─ docs/                ER 图、质量门禁报告、测试报告、截图
 ├─ AI-work/WorkBuddy/   AI 协作交接记录（每轮改动的原因与验证结果）
-└─ handbook/            手册副本（真相源在 ../项目控制/SpringBoot-web/）
+└─ handbook/            开发手册、AI 协作规则、路线图
 ```
 
 ## 本地启动
@@ -64,7 +64,7 @@ cd frontend && npm run test:e2e    # 8 条 E2E（需先启动前后端并设置 
 
 ## 当前限制（务必先读）
 
-- **当前只提供 HTTP + 公网 IP**，没有域名与 HTTPS。前台数据全部虚构；后台入口必须经 WireGuard 或来源 IP 白名单访问，不能对公网开放
+- **当前只提供 HTTP + 公网 IP**，没有域名与 HTTPS。前台数据全部虚构；后台入口必须经 WireGuard 或来源 IP 白名单访问，不能对公网开放（`deploy/nginx/site.conf` 为演示态，后台临时放开，生产部署前请恢复 `allow 10.77.77.0/24; deny all;`）
 - 留言功能虽然实现了同意留痕与限流，但**不要用于收集真实个人信息**
 - 图片未上传，页面用几何占位块；媒体上传属 P1
 - 访问统计只按天聚合，跨天 UV 不去重
@@ -73,8 +73,9 @@ cd frontend && npm run test:e2e    # 8 条 E2E（需先启动前后端并设置 
 
 | 文档 | 位置 |
 |---|---|
-| 项目开发手册（唯一真相源） | `../项目控制/SpringBoot-web/01_项目开发手册_v1.4_混合拓扑.md` |
-| AI 协作规则 | `../项目控制/SpringBoot-web/02_AI协作规则.md` |
+| 项目开发手册 | `handbook/01_项目开发手册_v1.4_混合拓扑.md` |
+| AI 协作规则 | `handbook/02_AI协作规则.md` |
+| 未来路线图 | `handbook/03_未来路线图.md` |
 | 数据库设计 / ER 图 | `docs/README.md`、`docs/er-diagram.png` |
 | 质量门禁报告 | `docs/质量门禁报告.md` |
 | 各轮交接记录 | `AI-work/WorkBuddy/` |
